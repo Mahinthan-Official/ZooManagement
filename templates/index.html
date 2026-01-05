@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoo Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🦁 Zoo Management System</h1>
+            <p class="subtitle">Manage your zoo animals efficiently</p>
+        </header>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2 id="form-title">Add New Animal</h2>
+                <form id="animal-form">
+                    <input type="hidden" id="animal-id" value="">
+                    
+                    <div class="form-group">
+                        <label for="name">Animal Name *</label>
+                        <input type="text" id="name" required placeholder="e.g., Leo the Lion">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="species">Species *</label>
+                        <input type="text" id="species" required placeholder="e.g., Lion">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="habitat">Habitat *</label>
+                        <select id="habitat" required>
+                            <option value="">Select Habitat</option>
+                            <option value="Savanna">Savanna</option>
+                            <option value="Jungle">Jungle</option>
+                            <option value="Ocean">Ocean</option>
+                            <option value="Arctic">Arctic</option>
+                            <option value="Desert">Desert</option>
+                            <option value="Forest">Forest</option>
+                            <option value="Aquarium">Aquarium</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age (years) *</label>
+                        <input type="number" id="age" required min="0" placeholder="e.g., 5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="health">Health Status *</label>
+                        <select id="health" required>
+                            <option value="">Select Status</option>
+                            <option value="Excellent">Excellent</option>
+                            <option value="Good">Good</option>
+                            <option value="Fair">Fair</option>
+                            <option value="Poor">Poor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submit-btn" class="btn btn-primary">Add Animal</button>
+                        <button type="button" id="cancel-btn" class="btn btn-secondary" style="display: none;">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="animals-section">
+                <div class="section-header">
+                    <h2>Animals in Zoo</h2>
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Search animals...">
+                    </div>
+                </div>
+                
+                <div id="animals-list" class="animals-list">
+                    <div class="loading">Loading animals...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
